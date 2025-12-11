@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>control_de_ingresos — Aerografía79</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Control de Ingresos</h1>
+      <div class="totales">
+        <div>Total general: <strong id="total-general">0,00 €</strong></div>
+        <div>Total este mes: <strong id="total-mes">0,00 €</strong></div>
+      </div>
+    </header>
+
+    <section class="formulario">
+      <div class="row">
+        <label>Fecha</label>
+        <input type="date" id="fecha">
+      </div>
+
+      <div class="row">
+        <label>Importe (€)</label>
+        <input type="number" step="0.01" id="importe" placeholder="0.00">
+      </div>
+
+      <div class="row">
+        <label>Tipo de trabajo</label>
+        <select id="tipo">
+          <option>Casco</option>
+          <option>Cuadro</option>
+          <option>Llantas</option>
+          <option>Faros</option>
+          <option>Otros</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Cliente</label>
+        <input type="text" id="cliente" placeholder="Nombre del cliente">
+      </div>
+
+      <div class="row">
+        <label>Localidad</label>
+        <input type="text" id="localidad" placeholder="Ej. Guadalajara, Barcelona">
+      </div>
+
+      <div class="row">
+        <label>Método de pago</label>
+        <select id="metodo">
+          <option>Transferencia</option>
+          <option>Efectivo</option>
+          <option>Bizum</option>
+          <option>Tarjeta</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Descripción</label>
+        <textarea id="descripcion" rows="3" placeholder="Breve descripción..."></textarea>
+      </div>
+
+      <div class="row">
+        <label>Estado</label>
+        <select id="estado">
+          <option>Pagado</option>
+          <option>Pendiente</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="btnAdd" class="btn primary">➕ Añadir ingreso</button>
+        <button id="btnPDF" class="btn">📄 Exportar PDF</button>
+        <button id="btnExport" class="btn">💾 Exportar JSON</button>
+        <button id="btnImport" class="btn">📂 Importar JSON</button>
+        <input id="fileInput" type="file" accept="application/json" hidden>
+      </div>
+    </section>
+
+    <section id="lista" class="lista"></section>
+
+    <footer class="footer">
+      <div class="nota">Archivo JSON: <code>control_de_ingresos.json</code> (exporta/importa para mover datos entre equipos)</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

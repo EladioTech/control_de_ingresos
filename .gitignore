@@ -1,0 +1,13 @@
+# Datos sensibles
+*.json
+
+# Backups
+*.bak
+*.backup
+
+# Archivos temporales
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
